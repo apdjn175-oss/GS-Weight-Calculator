@@ -1,17 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#51011c"><title>GS Weight Calculator</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#51011c"><title>GS Weight Calculator</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GS Weight">
+<meta name="description" content="GARG'S STUDIO tile box weight and coverage calculator.">
 <style>
 :root{--wine:#51011c;--gold:#ffb672;--ink:#2b2025;--muted:#74666b;--line:#e3d9d9;--paper:#fff;--bg:#f8f5f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}header{background:var(--wine);color:white;padding:23px 20px}header .wrap{display:flex;align-items:center;gap:17px}.monogram{border:1px solid var(--gold);color:var(--gold);width:54px;height:54px;display:grid;place-items:center;font:29px Georgia,serif;flex-shrink:0}.brand{font:22px Georgia,serif;letter-spacing:1.4px;color:var(--gold)}.tag{font-size:10px;letter-spacing:2px;color:#f5d4c6}.wrap{max-width:1080px;margin:auto}main{padding:28px 20px 36px}h1{font-size:clamp(25px,4vw,34px);margin:0;line-height:1.25;letter-spacing:-.7px}h2{font-size:20px;margin:0 0 20px}p{margin:0}.intro{color:var(--muted);margin:6px 0 24px}.layout{display:grid;grid-template-columns:1fr 1.08fr;gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:23px;box-shadow:0 3px 12px #4a192007}.step{display:block;font-weight:700;margin:18px 0 8px}select,input,button{font:inherit}select,input{width:100%;min-height:48px;border:1px solid #cbbdc0;border-radius:8px;background:white;padding:10px 12px;color:var(--ink)}select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c57d38;outline-offset:2px}button{cursor:pointer;border:1px solid transparent;border-radius:8px;min-height:46px;padding:10px 14px;font-weight:650;background:var(--wine);color:white}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:white;border-color:#cbbdc0;color:var(--wine)}.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.sizebtn{background:white;color:var(--ink);border:1px solid #cbbdc0;padding:7px 3px;min-height:50px}.sizebtn[aria-pressed=true]{background:#f8e9ed;color:var(--wine);border:2px solid var(--wine);padding:6px 2px}.sizebtn small{display:block;font-size:11px;color:var(--muted);font-weight:500}.sizebtn[data-added=true] small{color:var(--wine);font-weight:700}.area-total{border-top:1px solid #ffffff40;margin-top:12px;padding-top:12px}.area-total .number{font-size:clamp(24px,4vw,32px)}.preview-area{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.preview-area strong{font-size:23px}.lineitem .area-line{font-size:15px;font-weight:650;color:var(--wine);margin-top:3px}.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}.pack{display:block;width:100%;background:white;border:1px solid #cbbdc0;color:var(--ink);padding:12px 8px;text-align:center;min-height:76px}.pack span{display:block;font-size:13px;color:var(--muted);font-weight:400}.pack[aria-pressed=true]{background:#f8e9ed;border:2px solid var(--wine);color:var(--wine);padding:11px 7px}.quantity{display:flex;gap:8px}.quantity button{width:48px;flex-shrink:0;font-size:23px;padding:5px}.quantity input{text-align:center;font-size:22px;font-weight:700}.preview{margin:18px 0 12px;padding:16px;background:#f8f5f2;border-radius:9px}.small{font-size:13px;color:var(--muted)}.number{font-size:clamp(28px,5vw,36px);font-weight:750;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.full{width:100%}.grand{background:var(--wine);color:white;border-radius:10px;padding:20px;margin:0 0 16px}.grand .small{color:#f4d9d3}.grand .number{font-size:clamp(30px,5vw,42px);margin:4px 0}.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.empty{padding:26px 8px;text-align:center;color:var(--muted);border-bottom:1px solid var(--line)}.lineitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.lineitem strong{display:block}.lineitem .rowqty{display:flex;align-items:center;gap:6px;margin-top:6px}.rowqty input{width:90px;min-height:40px;padding:5px 7px}.rowqty label{font-size:13px;color:var(--muted)}.right{text-align:right}.remove{font-size:13px;color:var(--wine);background:none;border:none;padding:5px;min-height:35px}.actions{display:flex;gap:8px;margin-top:18px}.actions .full{flex:1}.note{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--muted);font-size:13px}.error{min-height:1.5em;color:#9b2531;font-size:13px;margin-top:5px}.status{font-size:13px;min-height:1.5em;margin-top:6px;color:var(--wine)}footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 24px}@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding:20px 12px}.panel{padding:17px}header{padding:16px 14px}.brand{font-size:19px}.monogram{width:47px;height:47px}.intro{margin-bottom:17px}.actions button{font-size:14px}}
+
+[hidden]{display:none!important}.app-tools{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 18px}.app-state{font-size:13px;color:var(--muted);font-weight:600}.app-state[data-ready=true]{color:#276642}.app-tools button{min-height:42px;padding:8px 13px;font-size:14px}.install-guide{flex-basis:100%;font-size:14px;border-top:1px solid var(--line);padding-top:10px}.install-guide p+p{margin-top:7px}.install-guide p:last-child{color:var(--muted);font-size:12px}.app-tools .tool-buttons{display:flex;flex-wrap:wrap;gap:8px}header{padding-top:calc(23px + env(safe-area-inset-top,0px))}footer{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}main{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}@media(max-width:720px){header{padding-top:calc(16px + env(safe-area-inset-top,0px))}main{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.pack{min-width:0}.app-tools{gap:8px}.app-tools .tool-buttons{margin-left:auto}.rowqty input{width:72px}.right{min-width:0;overflow-wrap:anywhere}}@media(max-width:350px){.packs{grid-template-columns:1fr}.panel{padding:12px}.lineitem{grid-template-columns:minmax(0,1fr)}.right{text-align:left}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="monogram" aria-hidden="true">GS</div><div><div class="brand">GARG'S STUDIO</div><div class="tag">TILES. BATHWARE. BEYOND.</div></div></div></header>
-<main class="wrap"><h1>Tile Weight & Coverage Calculator</h1><p class="intro">Select tile sizes one by one. Get combined weight and coverage for your quotation.</p><div class="layout">
+<main class="wrap"><h1>Tile Weight & Coverage Calculator</h1><p class="intro">Select tile sizes one by one. Get combined weight and coverage for your quotation.</p><section class="app-tools" aria-label="Mobile app installation">
+<div class="app-state" id="appstate" role="status">Checking offline support…</div>
+<div class="tool-buttons"><button type="button" id="installapp">Install app</button><button type="button" id="updateapp" class="secondary" hidden>Update app</button></div>
+<div id="installguide" class="install-guide" hidden>
+<p><strong>Android:</strong> Open in Chrome. Tap its menu (⋮), then Install app / Add to Home screen. Choose Install if offered.</p>
+<p><strong>iPhone:</strong> Open in Safari. Tap Share, then Add to Home Screen. Enable Open as Web App if shown, then tap Add.</p>
+<p>Open once online and wait for “Offline ready” before disconnecting. App installation and offline storage depend on browser support.</p>
+</div></section><div class="layout">
 <section class="panel" aria-labelledby="calc-heading"><h2 id="calc-heading">Add tile boxes</h2><form id="form" novalidate><div class="step" id="size-label">1. Select tile size</div><div id="sizebuttons" class="sizes" role="group" aria-labelledby="size-label"></div><select id="size" hidden aria-label="Tile size"></select><p class="small" style="margin-top:7px">Choose a size, add its boxes, then choose another size. Added sizes show their box count.</p><div class="step" id="packing-label">2. Pieces per box</div><div class="packs" id="packs" role="group" aria-labelledby="packing-label"></div><p class="small" id="packhelp">Select the packing printed on the carton.</p><label class="step" for="boxes">3. Number of boxes</label><div class="quantity"><button type="button" class="secondary" id="minus" aria-label="Decrease number of boxes">−</button><input id="boxes" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1" required aria-describedby="qtyerror"><button type="button" class="secondary" id="plus" aria-label="Increase number of boxes">+</button></div><p class="error" id="qtyerror" aria-live="polite"></p><div class="preview" aria-live="polite"><div class="small">Estimated weight</div><div class="number" id="preview">—</div><div class="small" id="formula">Select a packing type</div><div class="preview-area"><div class="small">Coverage</div><strong id="previewarea">—</strong><div class="small" id="areaformula"></div></div></div><button type="submit" id="add" class="full" disabled>+ Add to quotation</button></form></section>
 <section class="panel" aria-labelledby="summary-heading"><h2 id="summary-heading">Quotation summary</h2><div class="grand" aria-live="polite"><div class="small">GRAND TOTAL · ESTIMATED</div><div class="number" id="total">0 kg</div><div class="stats"><span id="tonnes">0 tonnes</span><span id="boxcount">0 boxes</span><span id="piececount">0 pcs</span></div><div class="area-total"><div class="small">TOTAL COVERAGE</div><div class="number" id="totalarea">0 sq.ft.</div></div></div><div id="items"><p class="empty">No boxes added yet.</p></div><div class="actions"><button class="secondary" id="reset" disabled>Reset</button><button class="full" id="copy" disabled>Copy summary</button></div><p class="status" id="status" role="status"></p><p class="note">Based on supplied per-box weights. Gross/net carton weight has not been verified. Verify actual loaded weight before dispatch. No additional cargo or packaging is included separately. Coverage follows the supplied packing chart; 2×1 coverage assumes 2 ft × 1 ft per tile and is provisional until confirmed. Nominal coverage excludes cutting and wastage.</p></section>
-</div></main><footer>GS Weight Calculator · v1.1.0 · GARG'S STUDIO</footer>
+</div></main><footer>GS Weight Calculator · v1.2.0 · GARG'S STUDIO</footer>
 <script>
 'use strict';
 // Weight in integer grams, to avoid floating-point accumulation.
@@ -32,4 +48,45 @@ $('size').addEventListener('change',renderPacks);$('boxes').addEventListener('in
 $('reset').addEventListener('click',()=>{if(!confirm('Clear all added boxes and start a new calculation?'))return;items.clear();$('size').selectedIndex=0;$('boxes').value=1;renderPacks();renderItems();$('status').textContent='Calculation cleared.'});
 function summary(){const {g,q,a,pcs}=totals();return ["GARG'S STUDIO — QUOTATION SUMMARY",'',...[...items.values()].map(r=>`${r.size} | ${r.pcs} pcs/box | ${fmt(r.q)} boxes | ${fmt(r.q*r.pcs)} pcs | ${sqft(r.q*area(r.size,r.pcs))} | ${kg(r.q*r.g)}`),'',`Total boxes: ${fmt(q)}`,`Total pieces: ${fmt(pcs)}`,`Total coverage: ${sqft(a)}`,...([...items.values()].some(r=>r.size==='2×1')?['* 2×1 coverage assumes 2 ft × 1 ft per tile; pending confirmation.']:[]),`Estimated total: ${kg(g)} (${tonnes(g)})`,'Based on supplied weights; gross/net unverified. Verify actual loaded weight before dispatch.'].join('\n')}
 $('copy').addEventListener('click',async()=>{const text=summary();try{await navigator.clipboard.writeText(text);$('status').textContent='Summary copied. Paste it into WhatsApp.'}catch{const area=document.createElement('textarea');area.value=text;area.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(area);area.select();let copied=false;try{copied=document.execCommand('copy')}catch{}area.remove();if(copied)$('status').textContent='Summary copied. Paste it into WhatsApp.';else{const a=document.createElement('textarea');a.value=text;a.readOnly=true;a.setAttribute('aria-label','Quotation summary to copy');a.style.cssText='width:100%;min-height:160px;margin-top:8px';$('status').replaceChildren(document.createTextNode('Select and copy the summary below.'),a);a.focus();a.select()}}});renderPacks();renderItems();
+</script>
+<script>
+// Installable web app shell. The calculator's data and calculation logic remain unchanged.
+(()=>{
+ const state=document.getElementById('appstate');
+ const install=document.getElementById('installapp');
+ const guide=document.getElementById('installguide');
+ const update=document.getElementById('updateapp');
+ let promptEvent=null,offlineReady=false,registration=null,updating=false,installedThisSession=false;
+ const standalone=()=>installedThisSession||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ function refresh(){
+   state.textContent=offlineReady?(navigator.onLine?'Offline ready':'Offline mode · calculator ready'):(navigator.onLine?'Offline setup pending':'Offline storage not ready');
+   state.dataset.ready=String(offlineReady);
+   if(standalone()){install.hidden=true;guide.hidden=true;}
+ }
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptEvent=event;});
+ install.addEventListener('click',async()=>{
+   if(promptEvent){const event=promptEvent;promptEvent=null;try{await event.prompt();const choice=await event.userChoice;if(choice.outcome==='accepted'){installedThisSession=true;refresh();return;}}catch{} }
+   guide.hidden=!guide.hidden;
+ });
+ window.addEventListener('appinstalled',()=>{installedThisSession=true;promptEvent=null;refresh();});
+ window.addEventListener('online',()=>{refresh();if(registration)registration.update().catch(()=>{});});
+ window.addEventListener('offline',refresh);
+ if(!window.isSecureContext||!('serviceWorker' in navigator)){
+   state.textContent='Open the hosted HTTPS link to install';install.addEventListener('click',()=>{guide.hidden=false;});return;
+ }
+ function checkController(){offlineReady=Boolean(navigator.serviceWorker.controller);refresh();}
+ function watchWaiting(){update.hidden=!registration.waiting||!navigator.serviceWorker.controller;}
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{checkController();if(updating)location.reload();});
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
+   registration=reg;watchWaiting();
+   reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(worker)worker.addEventListener('statechange',watchWaiting);});
+   navigator.serviceWorker.ready.then(()=>{checkController();watchWaiting();});
+ }).catch(()=>{state.textContent='Offline setup failed · retry online';state.dataset.ready='false';});
+ update.addEventListener('click',()=>{
+   if(!registration?.waiting)return;
+   if(!document.getElementById('reset').disabled&&!confirm('Updating reloads the calculator and clears the current quotation. Copy your summary first. Update now?'))return;
+   updating=true;update.disabled=true;registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
+ });
+ refresh();
+})();
 </script></body></html>
